@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" style="color-scheme: dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms & Conditions — Ride</title>
+  <meta name="description" content="Ride Terms & Conditions — the agreement governing use of the Ride AI-powered development platform.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="ride-logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/custom.css">
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Geist Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+      --color-ink: #050505;
+      --color-panel: #0a0a0a;
+      --color-brand-orange: #ff8020;
+      --color-brand-red: #ff2020;
+      --color-brand-magenta: #c02080;
+    }
+
+    @layer base {
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      body {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        text-rendering: optimizeLegibility;
+      }
+      ::selection {
+        background: rgb(192 32 128 / 0.45);
+        color: #fff;
+      }
+    }
+
+    @utility text-gradient {
+      background-image: linear-gradient(100deg, #ff8020, #ff2020 40%, #c02080 75%, #e02060);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-ink font-sans text-zinc-300 antialiased overflow-x-hidden">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-red focus:px-4 focus:py-2 focus:text-white focus:font-semibold">Skip to content</a>
+
+  <div class="pointer-events-none fixed inset-0 z-50 opacity-[0.035] mix-blend-overlay" style="background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/%3E%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22/%3E%3C/svg%3E')" aria-hidden="true"></div>
+
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-56 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-brand-orange/20 blur-[160px]"></div>
+  </div>
+
+  <!-- nav -->
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-ink/70 backdrop-blur-xl">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <a href="index.html" class="group flex items-center gap-2.5" translate="no">
+        <img src="ride-logo.png" alt="Ride logo" width="32" height="32" class="h-8 w-8 rounded-[10px] shadow-lg shadow-brand-red/25 ring-1 ring-white/10 transition-transform duration-300 group-hover:rotate-6">
+        <span class="text-xl font-bold tracking-tight text-white">Ride</span>
+      </a>
+      <div class="hidden items-center gap-9 text-sm font-medium text-zinc-400 md:flex">
+        <a href="index.html#features" class="transition-colors hover:text-white">Features</a>
+        <a href="pricing.html" class="transition-colors hover:text-white">Pricing</a>
+        <a href="index.html#marketplace" class="transition-colors hover:text-white">Marketplace</a>
+        <a href="release-notes.html" class="transition-colors hover:text-white">Release notes</a>
+      </div>
+      <a href="download.html" class="btn-shine inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2 text-sm font-semibold text-black transition-all duration-300 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+        Download
+      </a>
+    </nav>
+  </header>
+
+  <main id="main" class="relative">
+    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand-orange">Legal</p>
+      <h1 class="mt-4 text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl">Terms &amp; Conditions</h1>
+      <p class="mt-5 text-sm text-zinc-500">Official Contact: <span translate="no">ridecodeeditor@gmail.com</span><br>Effective Date: [INSERT DATE] · Last Updated: [INSERT DATE]</p>
+
+      <article class="doc mt-12">
+        <p class="doc-lead">Welcome to <span translate="no">Ride</span> (“RIDE”, “we”, “us”, or “our”).</p>
+        <p><span translate="no">Ride</span> is an AI-powered integrated development environment and software development platform that allows users to create, develop, modify, test, preview, collaborate on, and deploy websites, applications, SaaS products, software and other digital projects.</p>
+        <p>By accessing or using <span translate="no">Ride</span>, you agree to these Terms &amp; Conditions (“Terms”). If you do not agree with these Terms, please do not use <span translate="no">Ride</span>.</p>
+
+        <h2>1. Eligibility</h2>
+        <ul>
+          <li>You may use <span translate="no">Ride</span> if you are legally permitted to use the service under the laws applicable to you.</li>
+          <li>You must provide accurate information when creating your account.</li>
+          <li>Users participating in <span translate="no">Ride</span>’s student pricing program must provide truthful information during the student verification process.</li>
+          <li>You must not impersonate another person, institution, organization, or company.</li>
+          <li>If you are using <span translate="no">Ride</span> on behalf of an organization, you represent that you have authority to do so.</li>
+        </ul>
+
+        <h2>2. RIDE Services</h2>
+        <p><span translate="no">Ride</span> may provide features including:</p>
+        <ul>
+          <li>AI-assisted coding</li>
+          <li>AI coding agents</li>
+          <li>Local AI models</li>
+          <li>Code generation</li>
+          <li>Code modification</li>
+          <li>Project creation</li>
+          <li>Project templates</li>
+          <li>UI components</li>
+          <li>Plugins</li>
+          <li>Integrations</li>
+          <li>Database integrations</li>
+          <li>Authentication integrations</li>
+          <li>Payment integrations</li>
+          <li>Preview environments</li>
+          <li>Shareable project links</li>
+          <li>Deployment tools</li>
+          <li>Hosting integrations</li>
+          <li>Custom-domain functionality</li>
+          <li>Git and GitHub integrations</li>
+          <li>Team collaboration</li>
+          <li>Marketplace functionality</li>
+          <li>Developer tools</li>
+          <li>Project management features</li>
+          <li>Other software-development functionality</li>
+        </ul>
+        <p><span translate="no">Ride</span> may introduce, modify, improve, suspend, or discontinue features over time.</p>
+
+        <h2>3. AI-Generated Content</h2>
+        <p><span translate="no">Ride</span> uses artificial intelligence to assist users with software development. AI-generated output may contain:</p>
+        <ul>
+          <li>Bugs</li>
+          <li>Incorrect logic</li>
+          <li>Security vulnerabilities</li>
+          <li>Dependency problems</li>
+          <li>Performance problems</li>
+          <li>Inaccurate information</li>
+          <li>Incomplete implementations</li>
+          <li>Compatibility issues</li>
+          <li>Licensing concerns</li>
+        </ul>
+        <p>AI-generated code should therefore be reviewed and tested before being used in production.</p>
+        <p><span translate="no">Ride</span> does not guarantee that AI-generated code or applications will be completely error-free, secure, compatible, or suitable for a particular purpose.</p>
+        <p>The user is responsible for reviewing and validating software generated or modified through <span translate="no">Ride</span> before deploying it to production.</p>
+
+        <h2>4. User Projects and Code</h2>
+        <p>Users retain ownership of the original projects, source code, content, designs, data and other materials they create or provide, subject to:</p>
+        <ul>
+          <li>Third-party rights</li>
+          <li>Open-source licenses</li>
+          <li>Third-party software licenses</li>
+          <li>API terms</li>
+          <li>Content licenses</li>
+          <li>Applicable law</li>
+        </ul>
+        <p>Using <span translate="no">Ride</span> does not automatically transfer ownership of a user’s project or source code to <span translate="no">Ride</span>.</p>
+        <p><span translate="no">Ride</span> does not claim ownership of a user’s project merely because the project was created, modified, previewed, or developed using <span translate="no">Ride</span>.</p>
+        <p>However, users are responsible for ensuring that the content and code they create, upload, distribute, or sell complies with applicable laws and third-party rights.</p>
+
+        <h2>5. Third-Party Services</h2>
+        <p><span translate="no">Ride</span> may integrate with third-party services, including but not limited to:</p>
+        <ul>
+          <li>GitHub</li>
+          <li>Hostinger</li>
+          <li>Stripe</li>
+          <li>Razorpay</li>
+          <li>Cloud infrastructure providers</li>
+          <li>AI model providers</li>
+          <li>Database providers</li>
+          <li>Authentication providers</li>
+          <li>Storage providers</li>
+          <li>Analytics providers</li>
+          <li>Email providers</li>
+          <li>Other APIs and software services</li>
+        </ul>
+        <p>When you connect a third-party service to <span translate="no">Ride</span>, you authorize <span translate="no">Ride</span> to interact with that service according to the permissions and functionality supported by the integration.</p>
+        <p>Your use of third-party services is also subject to their respective terms and privacy policies.</p>
+        <p><span translate="no">Ride</span> is not responsible for third-party service outages, pricing changes, account restrictions, API changes, policy changes, security incidents originating from the third party, or other circumstances outside <span translate="no">Ride</span>’s reasonable control.</p>
+
+        <h2>6. Payments</h2>
+        <p>Certain <span translate="no">Ride</span> functionality may require payment. <span translate="no">Ride</span> may charge for services such as:</p>
+        <ul>
+          <li>Student project export/ship</li>
+          <li>Developer project export/ship</li>
+          <li>Team plans</li>
+          <li>Agency plans</li>
+          <li>Enterprise services</li>
+          <li>Marketplace purchases</li>
+          <li>Other paid services disclosed at checkout</li>
+        </ul>
+        <p>Prices displayed at the time of purchase will apply to the relevant transaction.</p>
+        <p>Applicable taxes, payment-processing charges, currency conversion charges, or other charges may apply where required.</p>
+        <p>Payments may be processed through third-party payment providers such as Razorpay, Stripe, or other supported payment processors.</p>
+        <p><span translate="no">Ride</span> does not intentionally store full payment-card information when payment processing is handled by a third-party payment provider.</p>
+
+        <h2>7. Student Pricing</h2>
+        <p><span translate="no">Ride</span> may offer special pricing to verified students. The current student project price is:</p>
+        <p class="doc-note"><strong>₹49 per project.</strong> Student eligibility may require verification through methods such as university email verification, university authentication, institutional verification, or student identity verification.</p>
+        <p><span translate="no">Ride</span> may periodically require users to re-verify their student status.</p>
+        <p>Providing false information to obtain student pricing may result in suspension or termination of the account.</p>
+
+        <h2>8. Project Export / Shipping</h2>
+        <p><span translate="no">Ride</span> may allow users to create and preview projects without requiring payment.</p>
+        <p>Depending on the applicable <span translate="no">Ride</span> plan, payment may be required when a user wants to:</p>
+        <ul>
+          <li>Export a project</li>
+          <li>Obtain production-ready source code</li>
+          <li>Ship a project</li>
+          <li>Deploy a project</li>
+          <li>Connect production infrastructure</li>
+          <li>Use other paid production functionality</li>
+        </ul>
+        <p>The exact functionality included with a purchase will be clearly displayed before checkout.</p>
+
+        <h2>9. Marketplace</h2>
+        <p><span translate="no">Ride</span> may operate a marketplace where creators can publish and sell digital products such as:</p>
+        <ul>
+          <li>Website templates</li>
+          <li>Application templates</li>
+          <li>SaaS templates</li>
+          <li>UI kits</li>
+          <li>Components</li>
+          <li>Plugins</li>
+          <li>Integrations</li>
+          <li>Starter projects</li>
+          <li>Design systems</li>
+          <li>Other digital development resources</li>
+        </ul>
+        <p>Creators are responsible for the products they publish. Creators must have the necessary rights and permissions to sell their products.</p>
+        <p><span translate="no">Ride</span> may review, reject, remove, restrict, or suspend marketplace listings that violate these Terms, marketplace rules, intellectual-property rights, security requirements, or applicable law.</p>
+
+        <h2>10. Marketplace Commission</h2>
+        <p><span translate="no">Ride</span> may charge a marketplace commission on creator sales. The current marketplace commission is:</p>
+        <p class="doc-note"><strong>30% RIDE · 70% Creator.</strong></p>
+        <p>For example, a creator sells a template for ₹100:</p>
+        <ul>
+          <li>Customer pays: ₹100</li>
+          <li>RIDE marketplace share: ₹30</li>
+          <li>Creator allocation: ₹70</li>
+        </ul>
+        <p>Applicable payment-processing fees, taxes, refunds, chargebacks, withholding, or other legally required adjustments may affect the final amount available for payout.</p>
+        <p>The exact payout calculation applicable to a transaction will be disclosed to creators through the marketplace or creator dashboard.</p>
+
+        <h2>11. Creator Payouts</h2>
+        <p>Creators must complete any required payment-provider verification, identity verification, tax information, or payout onboarding before receiving marketplace payouts.</p>
+        <p>Creator balances may be subject to a settlement or pending period. Payout timing may depend on:</p>
+        <ul>
+          <li>Payment settlement</li>
+          <li>Refund periods</li>
+          <li>Chargeback protection</li>
+          <li>Fraud checks</li>
+          <li>Payment-provider requirements</li>
+          <li>Creator verification</li>
+          <li>Applicable law</li>
+        </ul>
+        <p><span translate="no">Ride</span> may delay or withhold a payout when reasonably necessary to investigate fraud, disputes, chargebacks, policy violations, or other legitimate issues.</p>
+
+        <h2>12. Marketplace Refunds</h2>
+        <p>Marketplace purchases may be subject to the applicable marketplace refund rules. A refund may be considered where, for example:</p>
+        <ul>
+          <li>The product materially differs from its description.</li>
+          <li>The product is technically defective as advertised.</li>
+          <li>The customer was charged incorrectly.</li>
+          <li>The transaction was unauthorized.</li>
+        </ul>
+        <p>Refund rights may also depend on applicable consumer-protection laws.</p>
+        <p><span translate="no">Ride</span> may establish specific refund rules for individual marketplace products.</p>
+        <p>Creators may be responsible for amounts reversed because of refunds or chargebacks according to the marketplace and payment-provider terms.</p>
+
+        <h2>13. RIDE Account Suspension</h2>
+        <p><span translate="no">Ride</span> may suspend, restrict, or terminate an account if we reasonably determine that the user:</p>
+        <ul>
+          <li>Violates these Terms</li>
+          <li>Uses <span translate="no">Ride</span> for unlawful activities</li>
+          <li>Engages in fraud</li>
+          <li>Attempts unauthorized access</li>
+          <li>Abuses <span translate="no">Ride</span> infrastructure</li>
+          <li>Distributes malware</li>
+          <li>Violates intellectual-property rights</li>
+          <li>Abuses the marketplace</li>
+          <li>Attempts to circumvent security controls</li>
+          <li>Creates a significant security or operational risk</li>
+          <li>Provides materially false information</li>
+        </ul>
+        <p>Where reasonably appropriate, <span translate="no">Ride</span> may provide an opportunity to resolve the violation.</p>
+
+        <h2>14. Prohibited Activities</h2>
+        <p>Users must not use <span translate="no">Ride</span> to:</p>
+        <ul>
+          <li>Create or distribute malware</li>
+          <li>Create ransomware</li>
+          <li>Conduct phishing</li>
+          <li>Steal credentials</li>
+          <li>Conduct unauthorized computer access</li>
+          <li>Attack computer systems</li>
+          <li>Conduct DDoS attacks</li>
+          <li>Facilitate fraud</li>
+          <li>Conduct scams</li>
+          <li>Distribute illegal content</li>
+          <li>Infringe intellectual-property rights</li>
+          <li>Circumvent security systems</li>
+          <li>Abuse <span translate="no">Ride</span> infrastructure</li>
+          <li>Attempt to access another user’s account</li>
+          <li>Evade technical restrictions</li>
+          <li>Use <span translate="no">Ride</span> to violate applicable law</li>
+        </ul>
+        <p><span translate="no">Ride</span> may investigate and take appropriate action against prohibited activity.</p>
+
+        <h2>15. Reliability and Availability</h2>
+        <p><span translate="no">Ride</span> is provided on an “as available” basis.</p>
+        <p>We aim to provide a reliable service but do not guarantee uninterrupted or error-free availability. Service interruptions may occur because of:</p>
+        <ul>
+          <li>Maintenance</li>
+          <li>Infrastructure failures</li>
+          <li>Network problems</li>
+          <li>Third-party services</li>
+          <li>Security incidents</li>
+          <li>Software failures</li>
+          <li>Updates</li>
+          <li>Force majeure events</li>
+        </ul>
+
+        <h2>16. Backups and Data Loss</h2>
+        <p>Users are responsible for maintaining appropriate backups of important projects and source code.</p>
+        <p><span translate="no">Ride</span> may provide version history, backups, recovery, or rollback features, but these features should not be treated as a guaranteed substitute for maintaining independent backups.</p>
+        <p>For important production projects, users should maintain appropriate independent source-code backups.</p>
+
+        <h2>17. Intellectual Property</h2>
+        <p><span translate="no">Ride</span>’s software, website, branding, logo, trademarks, proprietary technology, documentation and other RIDE-owned materials remain the property of <span translate="no">Ride</span> or its respective licensors.</p>
+        <p>Users may not copy, reproduce, distribute, reverse engineer, or commercially exploit <span translate="no">Ride</span>’s proprietary software except where expressly permitted by <span translate="no">Ride</span> or applicable law.</p>
+        <p>Third-party software remains subject to its respective licenses.</p>
+
+        <h2>18. Changes to These Terms</h2>
+        <p><span translate="no">Ride</span> may update these Terms from time to time.</p>
+        <p>When changes are made, the updated Terms will be published on this page with a new “Last Updated” date.</p>
+        <p>Continued use of <span translate="no">Ride</span> after applicable changes take effect constitutes acceptance of the updated Terms, subject to applicable law.</p>
+
+        <h2>19. Governing Law</h2>
+        <p>These Terms shall be governed by applicable laws of India, subject to any mandatory rights or protections applicable to users under the laws of their jurisdiction.</p>
+        <p>Legal Entity: [LEGAL COMPANY NAME]<br>Registered Address: [REGISTERED ADDRESS]</p>
+
+        <h2>20. Contact</h2>
+        <p>For all RIDE-related matters:</p>
+        <p class="doc-note"><strong><span translate="no">ridecodeeditor@gmail.com</span></strong></p>
+        <p>You may use this email for: general support, technical issues, billing, marketplace, creator payouts, partnerships, university partnerships, privacy requests, security reports, legal matters, and copyright concerns.</p>
+      </article>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-12 lg:flex-row lg:justify-between">
+        <div class="max-w-xs">
+          <a href="index.html" class="group flex items-center gap-2.5" translate="no">
+            <img src="ride-logo.png" alt="Ride logo" width="32" height="32" class="h-8 w-8 rounded-[10px] shadow-lg shadow-brand-red/25 ring-1 ring-white/10 transition-transform duration-300 group-hover:rotate-6">
+            <span class="text-xl font-bold tracking-tight text-white">Ride</span>
+          </a>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-500">Build without limits.</p>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-600">Create and preview free. Export and ship when you're ready. Students from ₹49 per project.</p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Product</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="index.html#features" class="text-zinc-400 transition-colors hover:text-white">Ride IDE</a></li>
+              <li><a href="index.html#features" class="text-zinc-400 transition-colors hover:text-white">Features</a></li>
+              <li><a href="pricing.html" class="text-zinc-400 transition-colors hover:text-white">Pricing</a></li>
+              <li><a href="index.html#galaxy" class="text-zinc-400 transition-colors hover:text-white">Templates</a></li>
+              <li><a href="index.html#marketplace" class="text-zinc-400 transition-colors hover:text-white">Marketplace</a></li>
+              <li><a href="index.html#galaxy" class="text-zinc-400 transition-colors hover:text-white">Plugins</a></li>
+              <li><a href="index.html#features" class="text-zinc-400 transition-colors hover:text-white">Integrations</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Documentation</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Download</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="download.html#windows" class="text-zinc-400 transition-colors hover:text-white">Windows</a></li>
+              <li><a href="download.html#macos" class="text-zinc-400 transition-colors hover:text-white">macOS</a></li>
+              <li><a href="download.html#linux" class="text-zinc-400 transition-colors hover:text-white">Linux</a></li>
+              <li><a href="system-requirements.html" class="text-zinc-400 transition-colors hover:text-white">System Requirements</a></li>
+              <li><a href="release-notes.html" class="text-zinc-400 transition-colors hover:text-white">Release Notes</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Community</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">GitHub</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">X</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Discord</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Community</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Company</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">About</a></li>
+              <li><a href="contact.html" class="text-zinc-400 transition-colors hover:text-white">Contact</a></li>
+            </ul>
+            <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Support</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Help Center</a></li>
+              <li><a href="contact.html" class="text-zinc-400 transition-colors hover:text-white">Technical Support</a></li>
+              <li><a href="security.html" class="text-zinc-400 transition-colors hover:text-white">Security</a></li>
+              <li><a href="contact.html" class="text-zinc-400 transition-colors hover:text-white">Report a Problem</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Legal</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="terms.html" class="text-zinc-400 transition-colors hover:text-white">Terms & Conditions</a></li>
+              <li><a href="privacy.html" class="text-zinc-400 transition-colors hover:text-white">Privacy Policy</a></li>
+              <li><a href="refund.html" class="text-zinc-400 transition-colors hover:text-white">Refund & Cancellation</a></li>
+              <li><a href="marketplace.html" class="text-zinc-400 transition-colors hover:text-white">Marketplace Policy</a></li>
+              <li><a href="marketplace.html#creator-policy" class="text-zinc-400 transition-colors hover:text-white">Creator Policy</a></li>
+              <li><a href="acceptable-use.html" class="text-zinc-400 transition-colors hover:text-white">Acceptable Use</a></li>
+              <li><a href="ip-policy.html" class="text-zinc-400 transition-colors hover:text-white">Intellectual Property</a></li>
+              <li><a href="cookie-policy.html" class="text-zinc-400 transition-colors hover:text-white">Cookie Policy</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
+        <p class="text-sm text-zinc-600">© 2026 <span translate="no">Ride</span> · <span translate="no">ridecodeeditor@gmail.com</span></p>
+        <p class="text-xs text-zinc-700" translate="no">Built with Ride · Written by the agent · Reviewed by humans</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

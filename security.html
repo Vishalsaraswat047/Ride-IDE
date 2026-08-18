@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" style="color-scheme: dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security — Ride</title>
+  <meta name="description" content="Ride security — how the platform protects source code, projects, credentials, and integrations, plus how to report vulnerabilities.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="ride-logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/style.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/custom.css">
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Geist Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+      --color-ink: #050505;
+      --color-panel: #0a0a0a;
+      --color-brand-orange: #ff8020;
+      --color-brand-red: #ff2020;
+      --color-brand-magenta: #c02080;
+    }
+
+    @layer base {
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      body {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        text-rendering: optimizeLegibility;
+      }
+      ::selection {
+        background: rgb(192 32 128 / 0.45);
+        color: #fff;
+      }
+    }
+
+    @utility text-gradient {
+      background-image: linear-gradient(100deg, #ff8020, #ff2020 40%, #c02080 75%, #e02060);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-ink font-sans text-zinc-300 antialiased overflow-x-hidden">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-brand-red focus:px-4 focus:py-2 focus:text-white focus:font-semibold">Skip to content</a>
+
+  <div class="pointer-events-none fixed inset-0 z-50 opacity-[0.035] mix-blend-overlay" style="background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/%3E%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22/%3E%3C/svg%3E')" aria-hidden="true"></div>
+
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-56 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-brand-orange/20 blur-[160px]"></div>
+  </div>
+
+  <!-- nav -->
+  <header class="sticky top-0 z-40 border-b border-white/5 bg-ink/70 backdrop-blur-xl">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <a href="index.html" class="group flex items-center gap-2.5" translate="no">
+        <img src="ride-logo.png" alt="Ride logo" width="32" height="32" class="h-8 w-8 rounded-[10px] shadow-lg shadow-brand-red/25 ring-1 ring-white/10 transition-transform duration-300 group-hover:rotate-6">
+        <span class="text-xl font-bold tracking-tight text-white">Ride</span>
+      </a>
+      <div class="hidden items-center gap-9 text-sm font-medium text-zinc-400 md:flex">
+        <a href="index.html#features" class="transition-colors hover:text-white">Features</a>
+        <a href="pricing.html" class="transition-colors hover:text-white">Pricing</a>
+        <a href="index.html#marketplace" class="transition-colors hover:text-white">Marketplace</a>
+        <a href="release-notes.html" class="transition-colors hover:text-white">Release notes</a>
+      </div>
+      <a href="download.html" class="btn-shine inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2 text-sm font-semibold text-black transition-all duration-300 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+        Download
+      </a>
+    </nav>
+  </header>
+
+  <main id="main" class="relative">
+    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-brand-orange">Security</p>
+      <h1 class="mt-4 text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl">Security at <span translate="no">Ride</span></h1>
+      <p class="mt-5 text-sm text-zinc-500">Last Updated: [INSERT DATE]</p>
+
+      <article class="doc mt-12">
+        <p class="doc-lead">Security is an important part of <span translate="no">Ride</span> because the platform may handle source code, projects, credentials, integrations and deployment information.</p>
+        <p><span translate="no">Ride</span> may implement:</p>
+        <ul>
+          <li>Encryption</li>
+          <li>Secure authentication</li>
+          <li>Access controls</li>
+          <li>Secret management</li>
+          <li>Project isolation</li>
+          <li>Secure deployment</li>
+          <li>Monitoring</li>
+          <li>Logging</li>
+          <li>Vulnerability management</li>
+          <li>Dependency security</li>
+          <li>Backup systems</li>
+        </ul>
+
+        <h2>Security Reporting</h2>
+        <p>If you discover a security vulnerability in <span translate="no">Ride</span>, please report it privately rather than publicly disclosing the vulnerability.</p>
+        <p class="doc-note"><strong>Security contact: <span translate="no">ridecodeeditor@gmail.com</span></strong></p>
+        <p>When reporting, include:</p>
+        <ul>
+          <li>Description</li>
+          <li>Steps to reproduce</li>
+          <li>Affected feature</li>
+          <li>Potential impact</li>
+          <li>Supporting screenshots/logs where appropriate</li>
+        </ul>
+        <p>Do not include unnecessary personal or confidential information.</p>
+        <hr>
+        <p class="doc-note"><strong>Related documents.</strong> See also the <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html">Terms &amp; Conditions</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-12 lg:flex-row lg:justify-between">
+        <div class="max-w-xs">
+          <a href="index.html" class="group flex items-center gap-2.5" translate="no">
+            <img src="ride-logo.png" alt="Ride logo" width="32" height="32" class="h-8 w-8 rounded-[10px] shadow-lg shadow-brand-red/25 ring-1 ring-white/10 transition-transform duration-300 group-hover:rotate-6">
+            <span class="text-xl font-bold tracking-tight text-white">Ride</span>
+          </a>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-500">Build without limits.</p>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-600">Create and preview free. Export and ship when you're ready. Students from ₹49 per project.</p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Product</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="index.html#features" class="text-zinc-400 transition-colors hover:text-white">Ride IDE</a></li>
+              <li><a href="index.html#features" class="text-zinc-400 transition-colors hover:text-white">Features</a></li>
+              <li><a href="pricing.html" class="text-zinc-400 transition-colors hover:text-white">Pricing</a></li>
+              <li><a href="index.html#galaxy" class="text-zinc-400 transition-colors hover:text-white">Templates</a></li>
+              <li><a href="index.html#marketplace" class="text-zinc-400 transition-colors hover:text-white">Marketplace</a></li>
+              <li><a href="index.html#galaxy" class="text-zinc-400 transition-colors hover:text-white">Plugins</a></li>
+              <li><a href="index.html#features" class="text-zinc-400 transition-colors hover:text-white">Integrations</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Documentation</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Download</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="download.html#windows" class="text-zinc-400 transition-colors hover:text-white">Windows</a></li>
+              <li><a href="download.html#macos" class="text-zinc-400 transition-colors hover:text-white">macOS</a></li>
+              <li><a href="download.html#linux" class="text-zinc-400 transition-colors hover:text-white">Linux</a></li>
+              <li><a href="system-requirements.html" class="text-zinc-400 transition-colors hover:text-white">System Requirements</a></li>
+              <li><a href="release-notes.html" class="text-zinc-400 transition-colors hover:text-white">Release Notes</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Community</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">GitHub</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">X</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Discord</a></li>
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Community</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Company</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">About</a></li>
+              <li><a href="contact.html" class="text-zinc-400 transition-colors hover:text-white">Contact</a></li>
+            </ul>
+            <p class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Support</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="#" class="text-zinc-400 transition-colors hover:text-white">Help Center</a></li>
+              <li><a href="contact.html" class="text-zinc-400 transition-colors hover:text-white">Technical Support</a></li>
+              <li><a href="security.html" class="text-zinc-400 transition-colors hover:text-white">Security</a></li>
+              <li><a href="contact.html" class="text-zinc-400 transition-colors hover:text-white">Report a Problem</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-600">Legal</p>
+            <ul class="mt-4 space-y-3 text-sm">
+              <li><a href="terms.html" class="text-zinc-400 transition-colors hover:text-white">Terms & Conditions</a></li>
+              <li><a href="privacy.html" class="text-zinc-400 transition-colors hover:text-white">Privacy Policy</a></li>
+              <li><a href="refund.html" class="text-zinc-400 transition-colors hover:text-white">Refund & Cancellation</a></li>
+              <li><a href="marketplace.html" class="text-zinc-400 transition-colors hover:text-white">Marketplace Policy</a></li>
+              <li><a href="marketplace.html#creator-policy" class="text-zinc-400 transition-colors hover:text-white">Creator Policy</a></li>
+              <li><a href="acceptable-use.html" class="text-zinc-400 transition-colors hover:text-white">Acceptable Use</a></li>
+              <li><a href="ip-policy.html" class="text-zinc-400 transition-colors hover:text-white">Intellectual Property</a></li>
+              <li><a href="cookie-policy.html" class="text-zinc-400 transition-colors hover:text-white">Cookie Policy</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row">
+        <p class="text-sm text-zinc-600">© 2026 <span translate="no">Ride</span> · <span translate="no">ridecodeeditor@gmail.com</span></p>
+        <p class="text-xs text-zinc-700" translate="no">Built with Ride · Written by the agent · Reviewed by humans</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
